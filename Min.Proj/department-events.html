@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Events - St. Joseph's University</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="department-events.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="header-content header-with-back">
+     <button class="back-button" onclick="goBack()" title="Go Back to Home">
+                ❮
+            </button>
+            
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="logo.png" alt="St. Joseph's University Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>St. Joseph University Event Management</h1>
+
+                </div>
+            </div>
+            <div class="admin-login">
+                <button id="adminLoginBtn">Admin Login</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main>
+        <div class="container">
+            <div class="page-content">
+                <h2><b>Department Events</b></h2>
+                
+                <div class="department-selector">
+                    <div class="form-group">
+                        <label for="departmentSelect">Select Department:</label>
+                        <select id="departmentSelect">
+                            <option value="">All Departments</option>
+                            <option value="BTech">BTech</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Economic">Economic</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Sociology">Sociology</option>
+                            <option value="Psychology">Psychology</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="admin-controls" id="adminEventControls">
+                    <button onclick="showAddEventForm()">+ Add New Event</button>
+                </div>
+                
+                <div id="eventsContainer" class="events-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-modal-content">
+            <span class="close">&times;</span>
+            <div id="eventModalContent"></div>
+        </div>
+    </div>
+
+<div id="eventFormModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="eventFormTitle">Add New Event</h2>
+        <div class="event-form-container">
+            <form id="eventForm">
+                <input type="hidden" id="eventId">
+                
+                <div class="form-group">
+                    <label for="eventDepartment">Department:</label>
+                    <select id="eventDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="BTech">BTech</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Economic">Economic</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Sociology">Sociology</option>
+                        <option value="Psychology">Psychology</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventName">Event Name:</label>
+                    <input type="text" id="eventName" required placeholder="Enter event name">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date:</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventTime">Time:</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventLocation">Location:</label>
+                    <input type="text" id="eventLocation" required placeholder="Enter event location">
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventPhone">Phone Number:</label>
+                    <input type="tel" id="eventPhone" required placeholder="Enter contact number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventDescription">Description:</label>
+                    <textarea id="eventDescription" rows="3" required placeholder="Enter event description"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Event Image:</label>
+                    
+        
+                    <div class="file-upload-container">
+                        <input type="file" id="imageFile" class="file-input" accept="image/*" onchange="handleFileSelect(event)">
+                        <label for="imageFile" class="file-upload-label">
+                            <div class="upload-icon">📁</div>
+                            <div>Click to upload image or drag and drop</div>
+                            <div style="font-size: 11px; margin-top: 4px;">PNG, JPG, GIF up to 5MB</div>
+                        </label>
+                    </div>
+                
+                    <div id="imagePreviewContainer"></div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">Save Event</button>
+                    <button type="button" class="cancel-btn" onclick="closeEventFormModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+   <footer>
+        <div class="container">
+            <div class="footer-content">             
+                    <span class="copyright">© 2025 St. Joseph University. All rights reserved.</span>
+                
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+ <button class="feedback-btn" onclick="showFeedbackModal()">💬</button>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFeedbackModal()">&times;</span>
+            <h2>Share Your Feedback</h2>
+            <div class="feedback-form-container">
+                <form id="feedbackForm" class="feedback-form">
+                    <div class="form-group">
+                        <label for="feedbackType">Type of Feedback:</label>
+                        <div class="feedback-type">
+                            <label>
+                                <input type="radio" name="feedbackType" value="suggestion" checked>
+                                <span>💡 Suggestion</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="feedbackType" value="bug">
+                                <span>🐛 Bug Report</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="feedbackType" value="compliment">
+                                <span>⭐ Compliment</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="feedbackType" value="other">
+                                <span>📝 Other</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackRating">How would you rate your experience?</label>
+                        <div class="rating-stars">
+                            <span class="star" onclick="setRating(1)">★</span>
+                            <span class="star" onclick="setRating(2)">★</span>
+                            <span class="star" onclick="setRating(3)">★</span>
+                            <span class="star" onclick="setRating(4)">★</span>
+                            <span class="star" onclick="setRating(5)">★</span>
+                        </div>
+                        <input type="hidden" id="feedbackRating" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackMessage">Your Feedback:</label>
+                        <textarea id="feedbackMessage" required placeholder="Please share your thoughts, suggestions, or report any issues you've encountered..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackEmail">Email (optional - if you'd like us to follow up):</label>
+                        <input type="email" id="feedbackEmail" placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Submit Feedback</button>
+                        <button type="button" class="cancel-btn" onclick="closeFeedbackModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="password">Administrator Password:</label>
+                    <input type="password" id="password" required placeholder="Enter admin password">
+                </div>
+                <button type="submit">Login to Admin Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="department-events.js"></script>
+</body>
+</html>

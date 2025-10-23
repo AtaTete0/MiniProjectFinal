@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venue Booking - St. Joseph's University</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="venue-booking.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="header-content header-with-back">
+            <button class="back-button" onclick="goBack()" title="Go Back to Home">
+                ❮
+            </button>
+            
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="logo.png" alt="St. Joseph's University Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>St. Joseph University Event Management</h1>
+
+                </div>
+            </div>
+            <div class="admin-login">
+                <button id="adminLoginBtn">Admin Login</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+    <main>
+        <div class="container">
+            <div class="page-content">
+                <h2><b>Venue Booking</b></h2>
+                
+                <div class="booking-form">
+                    <h3>Book a Venue</h3>
+                    <form id="venueBookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="department">Department:</label>
+                                <select id="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="BTech">BTech</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Economic">Economic</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Sociology">Sociology</option>
+                                    <option value="Psychology">Psychology</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventName">Event Name:</label>
+                                <input type="text" id="eventName" required placeholder="Enter event name">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Date:</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="startTime">Start Time:</label>
+                                <input type="time" id="startTime" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="endTime">End Time:</label>
+                                <input type="time" id="endTime" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Preferred Location:</label>
+                            <select id="location" required>
+                                <option value="">Select Location</option>
+                                <option value="Seminar 1">Seminar Hall 1</option>
+                                <option value="Seminar 2">Seminar Hall 2</option>
+                                <option value="Seminar 3">Seminar Hall 3</option>
+                                <option value="Auditorium">Main Auditorium</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit">Check Availability & Book</button>
+                    </form>
+                </div>
+                
+                <div class="bookings-list">
+                    <h3>Current Bookings</h3>
+                    <div id="bookingsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+<footer>
+        <div class="container">
+            <div class="footer-content">             
+                    <span class="copyright">© 2025 St. Joseph University. All rights reserved.</span>
+                
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+     <button class="feedback-btn" onclick="showFeedbackModal()">💬</button>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFeedbackModal()">&times;</span>
+            <h2>Share Your Feedback</h2>
+            <div class="feedback-form-container">
+                <form id="feedbackForm" class="feedback-form">
+                    <div class="form-group">
+                        <label for="feedbackType">Type of Feedback:</label>
+                        <div class="feedback-type">
+                            <label>
+                                <input type="radio" name="feedbackType" value="suggestion" checked>
+                                <span>💡 Suggestion</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="feedbackType" value="bug">
+                                <span>🐛 Bug Report</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="feedbackType" value="compliment">
+                                <span>⭐ Compliment</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="feedbackType" value="other">
+                                <span>📝 Other</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackRating">How would you rate your experience?</label>
+                        <div class="rating-stars">
+                            <span class="star" onclick="setRating(1)">★</span>
+                            <span class="star" onclick="setRating(2)">★</span>
+                            <span class="star" onclick="setRating(3)">★</span>
+                            <span class="star" onclick="setRating(4)">★</span>
+                            <span class="star" onclick="setRating(5)">★</span>
+                        </div>
+                        <input type="hidden" id="feedbackRating" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackMessage">Your Feedback:</label>
+                        <textarea id="feedbackMessage" required placeholder="Please share your thoughts, suggestions, or report any issues you've encountered..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedbackEmail">Email (optional - if you'd like us to follow up):</label>
+                        <input type="email" id="feedbackEmail" placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Submit Feedback</button>
+                        <button type="button" class="cancel-btn" onclick="closeFeedbackModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="password">Administrator Password:</label>
+                    <input type="password" id="password" required placeholder="Enter admin password">
+                </div>
+                <button type="submit">Login to Admin Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="venue-booking.js"></script>
+</body>
+</html>
